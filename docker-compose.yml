@@ -1,0 +1,57 @@
+
+services:
+  router:
+  
+    build: ./router
+    container_name: router
+  
+    ports:
+      - "5000:5000"
+  
+    depends_on:
+      - python-executor
+      - java-executor
+      - dart-executor
+    networks:
+      - code-net
+
+
+  python-executor:
+    build: ./python-executor
+    container_name: python-executor
+    ports:
+      - "5001:5000"
+    networks:
+      - code-net
+
+
+  java-executor:
+    build: ./java-executor
+    container_name: java-executor
+    ports:
+      - "5002:5000"
+    networks:
+      - code-net
+
+
+  dart-executor:
+    build: ./dart-executor
+    container_name: dart-executor
+    ports:
+      - "5003:5000"
+    networks:
+      - code-net
+
+  client:
+    build: ./client
+    container_name: client
+    ports:
+      - "8080:8080"
+    depends_on:
+      - router
+    networks:
+      - code-net
+
+networks:
+  code-net:
+    driver: bridge

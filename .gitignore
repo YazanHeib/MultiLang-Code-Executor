@@ -1,0 +1,46 @@
+
+# The Cache Files.
+__pycache__/
+*.py[cod]
+*.pyo
+
+
+# The Python Virtual Environments.
+.venv/
+venv/
+ENV/
+env/
+
+
+# The Environment Varibals Files.
+.env
+
+
+# The Flask & App Output Files.
+*.json
+
+
+# The Dart Build Files.
+.dart_tool/
+.packages
+build/
+
+
+# The Java Files.
+*.class
+
+
+# Log Files.
+logs/
+*.log
+
+
+# The Editor Files.
+.vscode/
+.idea/
+
+
+# The TMP Code Files.
+*.dart
+*.java
+*.txt
